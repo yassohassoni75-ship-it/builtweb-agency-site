@@ -7,6 +7,10 @@
   <meta name="description" content="BuiltWeb Agency builds fast, mobile-first websites that help UK and US trade contractors get found on Google and turn visitors into calls. $200 websites, live in 7 days." />
   <meta name="theme-color" content="#0f172a" />
 
+  <!-- Favicon / app icon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+
   <!-- Open Graph -->
   <meta property="og:title" content="BuiltWeb Agency — Professional Websites for Trade Businesses" />
   <meta property="og:description" content="Fast, mobile-first websites for plumbers, roofers, electricians, HVAC & renovation contractors. Free demo, live in 7 days." />
@@ -161,6 +165,9 @@
       gap: 24px;
     }
     .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -169,6 +176,10 @@
     }
     header.scrolled .logo { color: var(--navy); }
     .logo .dot { color: var(--accent); }
+    .logo-mark { width: 34px; height: 34px; flex: 0 0 auto; display: block; }
+    .logo-mark .b-shape { fill: #fff; transition: fill 0.3s ease; }
+    header.scrolled .logo-mark .b-shape { fill: var(--navy); }
+    .logo-mark .b-dot { fill: var(--accent); }
     .nav-links {
       display: flex;
       align-items: center;
@@ -615,7 +626,7 @@
       padding-bottom: 34px;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .footer-brand .logo { color: #fff; font-size: 1.5rem; margin-bottom: 12px; display: inline-block; }
+    .footer-brand .logo { color: #fff; font-size: 1.5rem; margin-bottom: 12px; display: inline-flex; }
     .footer-brand p { max-width: 320px; font-size: 0.94rem; }
     .footer-links { display: flex; gap: 60px; flex-wrap: wrap; }
     .footer-col h4 { color: #fff; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
@@ -689,7 +700,13 @@
   <!-- ============ HEADER ============ -->
   <header id="header">
     <div class="container nav">
-      <a href="#top" class="logo">BuiltWeb<span class="dot">.agency</span></a>
+      <a href="#top" class="logo" aria-label="BuiltWeb Agency — back to top">
+        <svg class="logo-mark" viewBox="18 14 72 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path class="b-shape" fill-rule="evenodd" d="M28 22 H52 A13.5 13.5 0 0 1 52 49 A14.5 14.5 0 0 1 52 78 H28 Z M44 31 H50 A7 6.5 0 0 1 50 44 H44 Z M44 55 H51 A8 7.5 0 0 1 51 70 H44 Z"/>
+          <circle class="b-dot" cx="72" cy="71" r="7"/>
+        </svg>
+        <span>BuiltWeb<span class="dot">.agency</span></span>
+      </a>
       <ul class="nav-links">
         <li><a href="#work">Work</a></li>
         <li><a href="#services">Services</a></li>
@@ -1027,7 +1044,13 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <a href="#top" class="logo">BuiltWeb<span class="dot">.agency</span></a>
+          <a href="#top" class="logo">
+            <svg class="logo-mark" viewBox="18 14 72 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path class="b-shape" fill-rule="evenodd" d="M28 22 H52 A13.5 13.5 0 0 1 52 49 A14.5 14.5 0 0 1 52 78 H28 Z M44 31 H50 A7 6.5 0 0 1 50 44 H44 Z M44 55 H51 A8 7.5 0 0 1 51 70 H44 Z"/>
+              <circle class="b-dot" cx="72" cy="71" r="7"/>
+            </svg>
+            <span>BuiltWeb<span class="dot">.agency</span></span>
+          </a>
           <p>Professional websites for trade businesses. Fast, mobile-first, and built to turn visitors into calls.</p>
         </div>
         <div class="footer-links">
