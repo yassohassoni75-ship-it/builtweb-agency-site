@@ -1,0 +1,15 @@
+{
+  "name": "builtweb-agency-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BuiltWeb Agency — builtweb.agency",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch --serve",
+    "preview": "node build.mjs --serve"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.4"
+  }
+}

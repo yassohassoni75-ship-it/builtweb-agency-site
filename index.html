@@ -3,19 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BuiltWeb Agency — Professional Websites for Trade Businesses</title>
-  <meta name="description" content="BuiltWeb Agency builds fast, mobile-first websites that help UK and US trade contractors get found on Google and turn visitors into calls. $200 websites, live in 7 days." />
+  <title>BuiltWeb Agency — Websites for Contractors, Built Before You Pay</title>
+  <meta name="description" content="I build a real working website for your contracting business before you pay anything. $297 to build, $39/month to host and maintain. Kentucky and nearby." />
   <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="https://builtweb.agency" />
 
   <!-- Favicon / app icon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="favicon.svg" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="BuiltWeb Agency — Professional Websites for Trade Businesses" />
-  <meta property="og:description" content="Fast, mobile-first websites for plumbers, roofers, electricians, HVAC & renovation contractors. Free demo, live in 7 days." />
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="BuiltWeb Agency — Websites for Contractors, Built Before You Pay" />
+  <meta property="og:description" content="I build a real working website for your contracting business before you pay anything. $297 to build, $39/month to host and maintain. Kentucky and nearby." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://builtweb.agency" />
+  <meta property="og:image" content="https://builtweb.agency/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BuiltWeb Agency — websites for contractors" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BuiltWeb Agency — Websites for Contractors, Built Before You Pay" />
+  <meta name="twitter:description" content="I build a real working website for your contracting business before you pay anything. $297 to build, $39/month to host and maintain. Kentucky and nearby." />
+  <meta name="twitter:image" content="https://builtweb.agency/og-image.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -355,33 +364,6 @@
     .mock-line { height: 6px; border-radius: 4px; background: #e2e8f0; margin-bottom: 5px; }
     .mock-line.short { width: 60%; }
 
-    .floating-stat {
-      position: absolute;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: var(--shadow-lg);
-      padding: 13px 16px;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-    .floating-stat .fs-ico {
-      width: 38px; height: 38px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .floating-stat .fs-ico svg { width: 20px; height: 20px; }
-    .floating-stat .fs-num { font-size: 1.05rem; font-weight: 800; color: var(--navy); line-height: 1; }
-    .floating-stat .fs-lbl { font-size: 0.72rem; color: var(--slate); }
-    .fs-1 { top: -22px; left: -26px; animation: float 5s ease-in-out infinite; }
-    .fs-2 { bottom: -24px; right: -18px; animation: float 5s ease-in-out infinite 1.6s; }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-11px); } }
-
-    /* ---------- Logos strip ---------- */
-    .trades {
-      background: var(--navy);
-      padding: 28px 0;
-      border-top: 1px solid rgba(255,255,255,0.06);
-    }
     .trades-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px 40px; }
     .trades-inner .lbl { color: var(--slate-light); font-size: 0.82rem; font-weight: 500; width: 100%; text-align: center; margin-bottom: 4px; }
     .trade-chip {
@@ -456,83 +438,74 @@
       z-index: 1;
     }
 
-    /* ---------- Portfolio ---------- */
-    .work-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
-    .work-shot {
+    /* ---------- Founder ---------- */
+    .founder-grid { display: grid; grid-template-columns: 380px 1fr; gap: 56px; align-items: center; }
+    .founder-photo img {
+      width: 100%; height: auto; max-width: 380px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      background: var(--bg-soft);
+    }
+    .founder-copy .eyebrow { margin-bottom: 18px; }
+    .founder-copy h2.section-title { margin-bottom: 18px; }
+    .founder-copy p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 16px; }
+    .founder-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 28px; }
+    .btn-whatsapp { background: #25d366; color: #fff; box-shadow: 0 8px 22px rgba(37, 211, 102, 0.3); }
+    .btn-whatsapp:hover { background: #1eb658; transform: translateY(-2px); box-shadow: 0 14px 30px rgba(37, 211, 102, 0.38); }
+    .btn-whatsapp svg { width: 20px; height: 20px; }
+    .founder-email {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-weight: 500; font-size: 0.98rem; color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+    .founder-email svg { width: 19px; height: 19px; color: var(--slate); }
+    .founder-email:hover { color: var(--navy); }
+
+    /* ---------- Recent builds ---------- */
+    .work-grid-new { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .work-item {
+      background: #fff;
+      border: 1px solid var(--line);
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--line);
-      background: #fff;
-    }
-    .work-shot .browser-bar { background: #f8fafc; }
-    .case-visual {
-      background: linear-gradient(150deg, #0b1220, #1e293b);
-      color: #fff;
-      padding: 0;
-    }
-    .cv-hero { padding: 40px 34px 34px; position: relative; overflow: hidden; }
-    .cv-hero::after {
-      content: ""; position: absolute; top: -40px; right: -40px;
-      width: 180px; height: 180px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(249,115,22,0.35), transparent 70%);
-    }
-    .cv-tag { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #fb923c; }
-    .cv-h { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin: 12px 0 10px; }
-    .cv-p { font-size: 0.86rem; color: #cbd5e1; max-width: 90%; margin-bottom: 20px; }
-    .cv-btns { display: flex; gap: 10px; }
-    .cv-btn { font-size: 0.76rem; font-weight: 600; padding: 9px 16px; border-radius: 8px; }
-    .cv-btn.p { background: var(--accent); color: #fff; }
-    .cv-btn.s { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
-    .cv-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,0.08); }
-    .cv-cell { background: #0f172a; padding: 16px 14px; text-align: center; }
-    .cv-cell .n { font-size: 1.15rem; font-weight: 800; color: #fff; }
-    .cv-cell .l { font-size: 0.66rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
-
-    .work-info .eyebrow { margin-bottom: 18px; }
-    .work-info h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 8px; }
-    .work-info .loc { color: var(--accent-dark); font-weight: 600; font-size: 0.95rem; margin-bottom: 16px; }
-    .work-info p.desc { color: var(--text-muted); font-size: 1.03rem; margin-bottom: 22px; }
-    .work-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 28px; }
-    .work-tags span {
-      font-size: 0.82rem; font-weight: 500; color: var(--navy-700);
-      background: #fff; border: 1px solid var(--line);
-      padding: 6px 13px; border-radius: 999px;
-    }
-
-    /* ---------- Pricing ---------- */
-    .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; max-width: 900px; margin: 0 auto; align-items: stretch; }
-    .price-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 38px 34px;
-      display: flex; flex-direction: column;
-      position: relative;
       transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
-    .price-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
-    .price-card.featured {
-      background: linear-gradient(165deg, #0f172a, #1e293b);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: var(--shadow-lg);
+    .work-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .work-thumb { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; display: block; background: #e2e8f0; }
+    .work-ph {
+      aspect-ratio: 16 / 10;
+      background: repeating-linear-gradient(45deg, #e8edf3 0 12px, #e2e8f0 12px 24px);
+      display: flex; align-items: center; justify-content: center;
+      color: #94a3b8; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.04em; text-align: center; padding: 12px;
     }
-    .price-badge {
-      position: absolute; top: 22px; right: 22px;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
-      background: var(--accent); color: #fff;
-      padding: 5px 12px; border-radius: 999px;
+    .work-meta { padding: 18px 20px 20px; }
+    .work-meta .trade { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
+    .work-meta .region { color: var(--slate); font-size: 0.88rem; margin-top: 3px; }
+
+    /* ---------- Pricing ---------- */
+    .offer {
+      max-width: 860px; margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow-md);
+      padding: 40px 38px 36px;
     }
-    .price-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
-    .price-card .plan-sub { font-size: 0.9rem; color: var(--slate); margin-bottom: 22px; }
-    .price-card.featured .plan-sub { color: #94a3b8; }
-    .price-amt { display: flex; align-items: flex-end; gap: 6px; margin-bottom: 26px; }
-    .price-amt .amt { font-size: 3.1rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
-    .price-amt .per { font-size: 0.95rem; color: var(--slate); padding-bottom: 8px; }
-    .price-card.featured .price-amt .per { color: #94a3b8; }
-    .price-amt .once { font-size: 0.9rem; color: var(--accent-dark); font-weight: 600; padding-bottom: 8px; }
-    .price-features { list-style: none; margin-bottom: 30px; flex: 1; }
+    .offer-head { display: flex; align-items: center; justify-content: center; gap: 30px; flex-wrap: wrap; }
+    .offer-price { text-align: center; }
+    .offer-amt { font-size: clamp(2.6rem, 6vw, 3.4rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: var(--navy); }
+    .offer-term { font-size: 0.92rem; color: var(--slate); margin-top: 6px; font-weight: 500; }
+    .offer-plus { font-size: 1.8rem; font-weight: 300; color: var(--slate-light); }
+    .offer-same { text-align: center; color: var(--accent-dark); font-weight: 600; font-size: 0.95rem; margin-top: 18px; }
+    .offer-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 34px;
+      margin: 32px 0 30px; padding-top: 30px;
+      border-top: 1px solid var(--line);
+    }
+    .offer-col h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+    .offer-tag { font-size: 0.8rem; font-weight: 600; color: var(--accent-dark); background: var(--accent-soft); border: 1px solid #fed7aa; padding: 3px 10px; border-radius: 999px; }
+    .price-features { list-style: none; }
     .price-features li {
       display: flex; align-items: flex-start; gap: 11px;
       padding: 9px 0;
@@ -540,11 +513,37 @@
       color: var(--text-muted);
       border-bottom: 1px solid var(--line);
     }
-    .price-card.featured .price-features li { color: #e2e8f0; border-bottom-color: rgba(255,255,255,0.09); }
     .price-features li:last-child { border-bottom: 0; }
     .price-features svg { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
-    .price-card.featured .price-features svg { color: #4ade80; }
-    .price-note { text-align: center; color: var(--slate); font-size: 0.9rem; margin-top: 34px; }
+    .price-note { text-align: center; color: var(--slate); font-size: 0.9rem; margin-top: 28px; }
+
+    /* ---------- FAQ ---------- */
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--navy);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      transition: color 0.2s ease;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { color: var(--accent-dark); }
+    .faq-item summary .chev {
+      flex: 0 0 auto; width: 20px; height: 20px; color: var(--slate);
+      transition: transform 0.3s var(--ease);
+    }
+    .faq-item[open] summary .chev { transform: rotate(180deg); }
+    .faq-item .faq-a { padding: 0 24px 22px; color: var(--text-muted); font-size: 0.99rem; }
 
     /* ---------- Contact ---------- */
     .contact {
@@ -671,7 +670,9 @@
       .hero-visual { max-width: 460px; margin: 0 auto; }
       .browser { transform: none; }
       .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-      .work-grid { grid-template-columns: 1fr; gap: 34px; }
+      .founder-grid { grid-template-columns: 1fr; gap: 34px; justify-items: start; }
+      .founder-photo img { max-width: 260px; }
+      .work-grid-new { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 780px) {
       .nav-links, .nav-right .btn { display: none; }
@@ -679,21 +680,66 @@
       .cards-3 { grid-template-columns: 1fr; }
       .steps { grid-template-columns: 1fr; gap: 40px; }
       .steps .connector { display: none; }
-      .pricing-grid { grid-template-columns: 1fr; }
+      .offer { padding: 32px 24px 30px; }
+      .offer-cols { grid-template-columns: 1fr; gap: 8px; margin: 26px 0 26px; padding-top: 24px; }
       section.pad { padding: 74px 0; }
       .hero { padding: 130px 0 80px; }
       .form-row { grid-template-columns: 1fr; }
-      .fs-1 { left: -10px; top: -16px; }
-      .fs-2 { right: -6px; }
     }
     @media (max-width: 460px) {
       .container { padding: 0 18px; }
+      .work-grid-new { gap: 12px; }
+      .work-meta { padding: 14px 14px 16px; }
+      .work-meta .trade { font-size: 0.88rem; }
+      .work-meta .region { font-size: 0.8rem; }
+      .offer-head { gap: 16px; }
+      .founder-contact { gap: 14px; }
+      .founder-contact .btn { width: 100%; }
       .hero-cta { flex-direction: column; }
       .hero-cta .btn { width: 100%; }
-      .floating-stat { padding: 10px 12px; }
-      .floating-stat .fs-ico { width: 32px; height: 32px; }
     }
   </style>
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "BuiltWeb Agency",
+    "url": "https://builtweb.agency",
+    "email": "yassine@builtweb.agency",
+    "description": "I build a real working website for your contracting business before you pay anything. $297 to build, $39/month to host and maintain. Kentucky and nearby.",
+    "founder": {
+      "@type": "Person",
+      "name": "Yassine"
+    },
+    "areaServed": {
+      "@type": "State",
+      "name": "Kentucky"
+    },
+    "serviceType": "Website design and hosting for contractors",
+    "makesOffer": [
+      {
+        "@type": "Offer",
+        "name": "Website Build",
+        "price": "297",
+        "priceCurrency": "USD",
+        "description": "One-time custom website build for a contracting business."
+      },
+      {
+        "@type": "Offer",
+        "name": "Hosting & Care",
+        "priceCurrency": "USD",
+        "description": "Hosting, domain management, SSL and unlimited small edits.",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "39",
+          "priceCurrency": "USD",
+          "unitCode": "MON"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -738,11 +784,11 @@
     <div class="hero-grid-bg"></div>
     <div class="container hero-inner">
       <div class="hero-copy reveal">
-        <span class="hero-badge"><span class="pulse"></span> Free demo before you pay a penny</span>
+        <span class="hero-badge"><span class="pulse"></span> Free demo before you pay anything</span>
         <h1>Professional Websites for <span class="grad">Trade Businesses</span></h1>
-        <p class="sub">We build fast, mobile-first websites that help UK and US contractors get found on Google and turn visitors into calls.</p>
+        <p class="sub">I build fast, mobile-first websites that help contractors get found on Google and turn visitors into calls.</p>
         <div class="hero-cta">
-          <a href="#work" class="btn btn-ghost btn-lg">See Our Work</a>
+          <a href="#work" class="btn btn-ghost btn-lg">See Recent Builds</a>
           <a href="#contact" class="btn btn-primary btn-lg">
             Get a Free Demo
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -756,25 +802,6 @@
       </div>
 
       <div class="hero-visual reveal">
-        <div class="floating-stat fs-1">
-          <div class="fs-ico" style="background:#fff7ed;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          </div>
-          <div>
-            <div class="fs-num">+312%</div>
-            <div class="fs-lbl">More calls</div>
-          </div>
-        </div>
-        <div class="floating-stat fs-2">
-          <div class="fs-ico" style="background:#eff6ff;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-          </div>
-          <div>
-            <div class="fs-num">0.9s</div>
-            <div class="fs-lbl">Load time</div>
-          </div>
-        </div>
-
         <div class="browser">
           <div class="browser-bar">
             <span class="browser-dot" style="background:#ff5f57;"></span>
@@ -828,9 +855,9 @@
   <section class="pad" id="services">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">What we build</span>
+        <span class="eyebrow">What I build</span>
         <h2 class="section-title">Websites engineered to bring you work</h2>
-        <p>Every site we ship is designed with one goal — turning local searches into ringing phones and booked jobs.</p>
+        <p>Every site I ship is designed with one goal — turning local searches into ringing phones and booked jobs.</p>
       </div>
       <div class="cards-3">
         <div class="feature-card reveal">
@@ -864,8 +891,8 @@
         <div class="connector"></div>
         <div class="step reveal">
           <div class="step-num">1</div>
-          <h3>We build a free demo</h3>
-          <p>We find your business online and design a real, working demo of your new website — completely free.</p>
+          <h3>I build a free demo</h3>
+          <p>I find your business online and build a real, working demo of your new website — completely free.</p>
         </div>
         <div class="step reveal">
           <div class="step-num">2</div>
@@ -874,112 +901,145 @@
         </div>
         <div class="step reveal">
           <div class="step-num">3</div>
-          <h3>We go live in a week</h3>
-          <p>Give us the green light and we polish, connect your domain, and launch — usually within seven days.</p>
+          <h3>It goes live in a week</h3>
+          <p>Give me the green light and I polish it, connect your domain, and launch — usually within seven days.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ OUR WORK ============ -->
-  <section class="pad" id="work">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Our work</span>
-        <h2 class="section-title">Real sites, real results</h2>
-        <p>A recent build for a home renovation contractor — the kind of site we can create for your business.</p>
+  <!-- ============ FOUNDER ============ -->
+  <section class="pad" id="founder">
+    <div class="container founder-grid">
+      <div class="founder-photo reveal">
+        <img src="public/founder.webp"
+             srcset="public/founder.webp 380w, public/founder@2x.webp 760w"
+             sizes="(max-width: 860px) 260px, 380px"
+             width="380" height="380" loading="lazy" decoding="async"
+             alt="Yassine, founder of BuiltWeb Agency" />
       </div>
-      <div class="work-grid">
-        <div class="work-shot reveal">
-          <div class="browser-bar">
-            <span class="browser-dot" style="background:#ff5f57;"></span>
-            <span class="browser-dot" style="background:#febc2e;"></span>
-            <span class="browser-dot" style="background:#28c840;"></span>
-            <span class="browser-url">wolf-renovation-demo.netlify.app</span>
-          </div>
-          <div class="case-visual">
-            <div class="cv-hero">
-              <div class="cv-tag">Scranton, PA · Licensed & Insured</div>
-              <div class="cv-h">Wolf Renovation LLC</div>
-              <div class="cv-p">Transforming homes across NEPA — kitchens, bathrooms, and full remodels built to last.</div>
-              <div class="cv-btns">
-                <span class="cv-btn p">Get a Free Quote</span>
-                <span class="cv-btn s">View Our Work</span>
-              </div>
-            </div>
-            <div class="cv-strip">
-              <div class="cv-cell"><div class="n">15+</div><div class="l">Services</div></div>
-              <div class="cv-cell"><div class="n">4.9★</div><div class="l">Rated</div></div>
-              <div class="cv-cell"><div class="n">24h</div><div class="l">Response</div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="work-info reveal">
-          <span class="eyebrow">Case study</span>
-          <h3>Wolf Renovation LLC</h3>
-          <div class="loc">Home renovation contractor · Scranton, PA</div>
-          <p class="desc">A full lead-generation site built to win local renovation work — complete with a services breakdown, a project gallery, and a quote request form that sends enquiries straight to the owner's inbox.</p>
-          <div class="work-tags">
-            <span>Services page</span>
-            <span>Project gallery</span>
-            <span>Quote form</span>
-            <span>Click-to-call</span>
-            <span>Mobile-first</span>
-          </div>
-          <a href="https://wolf-renovation-demo.netlify.app" target="_blank" rel="noopener" class="btn btn-dark btn-lg">
-            View the live demo
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      <div class="founder-copy reveal">
+        <span class="eyebrow">Who you're dealing with</span>
+        <h2 class="section-title">I'm Yassine. I build the site before you pay me.</h2>
+        <p>Most contractors get a sales call and a quote. I do it backwards — I find your business, look at your actual jobs and your actual photos, and build you a real working website before I ask you for anything. Then I send you a 60-second video walking through it.</p>
+        <p>If it's not for you, tell me and that's the end of it. No call, no contract, no invoice for work you didn't ask for.</p>
+        <div class="founder-contact">
+          <a href="https://wa.me/10000000000?text=Hi%20Yassine%2C%20I%20saw%20my%20site%20on%20builtweb.agency" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2zm0 18.15h-.01c-1.52 0-3.01-.41-4.31-1.18l-.31-.18-3.2.84.85-3.12-.2-.32a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.33-8.25 8.33z"/></svg>
+            Message me on WhatsApp
+          </a>
+          <a href="mailto:yassine@builtweb.agency" class="founder-email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+            yassine@builtweb.agency
           </a>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ============ RECENT BUILDS ============ -->
+  <section class="pad bg-soft" id="work">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Portfolio</span>
+        <h2 class="section-title">Recent builds</h2>
+        <p>Sites I've built for contractors in Kentucky and nearby. Business names removed — these were built on spec, not commissioned.</p>
+      </div>
+      <div class="work-grid-new">
+        <article class="work-item reveal">
+          <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          <div class="work-meta">
+            <div class="trade">Concrete and masonry contractor</div>
+            <div class="region">Somerset, KY</div>
+          </div>
+        </article>
+        <article class="work-item reveal">
+          <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          <div class="work-meta">
+            <div class="trade">Custom home builder</div>
+            <div class="region">south central KY</div>
+          </div>
+        </article>
+        <article class="work-item reveal">
+          <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          <div class="work-meta">
+            <div class="trade">Insulation contractor</div>
+            <div class="region">northern KY</div>
+          </div>
+        </article>
+        <article class="work-item reveal">
+          <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          <div class="work-meta">
+            <div class="trade">Painting contractor</div>
+            <div class="region">central KY</div>
+          </div>
+        </article>
+        <article class="work-item reveal">
+          <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          <div class="work-meta">
+            <div class="trade">Seamless gutters</div>
+            <div class="region">Georgetown, KY</div>
+          </div>
+        </article>
+        <article class="work-item reveal">
+          <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          <div class="work-meta">
+            <div class="trade">General contracting</div>
+            <div class="region">eastern KY</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ PRICING ============ -->
-  <section class="pad bg-soft" id="pricing">
+  <section class="pad" id="pricing">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Pricing</span>
-        <h2 class="section-title">Simple, honest pricing</h2>
-        <p>One flat price for your website. An optional care plan if you'd like us to handle everything after launch.</p>
+        <h2 class="section-title">One price, nothing hidden</h2>
+        <p>$297 to build it. $39 a month to host it, keep it running, and change it whenever you need. That's the whole price.</p>
       </div>
-      <div class="pricing-grid">
-        <div class="price-card featured reveal">
-          <span class="price-badge">Most popular</span>
-          <h3>Website Package</h3>
-          <div class="plan-sub">Everything you need to get online</div>
-          <div class="price-amt">
-            <span class="amt">$200</span>
-            <span class="once">one-time</span>
+
+      <div class="offer reveal">
+        <div class="offer-head">
+          <div class="offer-price">
+            <div class="offer-amt">$297</div>
+            <div class="offer-term">one-time</div>
           </div>
-          <ul class="price-features">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Custom designed for your business</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Mobile-optimized on every device</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Contact form + click-to-call</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Live within 7 days</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> You own everything — no lock-in</li>
-          </ul>
-          <a href="#contact" class="btn btn-primary btn-block btn-lg">Get a Free Demo</a>
+          <div class="offer-plus" aria-hidden="true">+</div>
+          <div class="offer-price">
+            <div class="offer-amt">$39</div>
+            <div class="offer-term">/month</div>
+          </div>
+        </div>
+        <p class="offer-same">It's the same price I quote you on Messenger.</p>
+
+        <div class="offer-cols">
+          <div class="offer-col">
+            <h3>Website Build <span class="offer-tag">$297 one-time</span></h3>
+            <ul class="price-features">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Custom designed around your actual business and your actual job photos</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Mobile-optimized on every device</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Click-to-call and quote form</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Built before you pay — you see it first</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> You own everything, no lock-in</li>
+            </ul>
+          </div>
+          <div class="offer-col">
+            <h3>Hosting &amp; Care <span class="offer-tag">$39/month</span></h3>
+            <ul class="price-features">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Hosting, domain management, and SSL</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Unlimited small edits — new photos, prices, hours</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Uptime monitoring</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Message me directly, no ticket system</li>
+            </ul>
+          </div>
         </div>
 
-        <div class="price-card reveal">
-          <h3>Monthly Care Plan</h3>
-          <div class="plan-sub">Optional — we handle the upkeep</div>
-          <div class="price-amt">
-            <span class="amt">$50</span>
-            <span class="per">/month</span>
-          </div>
-          <ul class="price-features">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Hosting &amp; domain management</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Up to 3 content edits per month</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Uptime monitoring</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Email support when you need it</li>
-          </ul>
-          <a href="#contact" class="btn btn-outline btn-block btn-lg">Add it on later</a>
-        </div>
+        <a href="#contact" class="btn btn-primary btn-block btn-lg">Get my site built first</a>
       </div>
-      <p class="price-note">No hidden fees. No long contracts. Cancel the care plan anytime.</p>
+      <p class="price-note">No hidden fees. No long contracts. You own everything.</p>
     </div>
   </section>
 
@@ -988,7 +1048,7 @@
     <div class="container contact-grid">
       <div class="contact-info reveal">
         <h2>Want to see what your site could look like?</h2>
-        <p class="lead">Send us your business name and we'll build you a free demo — no strings attached.</p>
+        <p class="lead">Send me your business name and I'll build you a free demo — no strings attached.</p>
         <ul class="contact-perks">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> A real, working demo — not a template</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Completely free, zero obligation</li>
@@ -1002,7 +1062,7 @@
 
       <div class="form-card reveal">
         <h3>Get your free demo</h3>
-        <p>Fill in a few details and we'll get started. It really is that simple.</p>
+        <p>Fill in a few details and I'll get started. It really is that simple.</p>
         <form name="demo-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="demoForm">
           <input type="hidden" name="form-name" value="demo-request" />
           <p style="display:none;">
@@ -1024,17 +1084,57 @@
           </div>
           <div class="field">
             <label for="location">City / Location</label>
-            <input type="text" id="location" name="location" placeholder="Manchester, UK" required />
+            <input type="text" id="location" name="location" placeholder="Somerset, KY" required />
           </div>
           <button type="submit" class="btn btn-primary btn-block btn-lg">
             Build My Free Demo
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p class="form-note">We'll only use your details to build and send your demo.</p>
+          <p class="form-note">I'll only use your details to build and send your demo.</p>
         </form>
         <div class="form-success" id="formSuccess">
-          🎉 Thanks! We've got your details and we'll be in touch soon with your free demo.
+          🎉 Thanks! I've got your details and I'll be in touch soon with your free demo.
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="pad bg-soft" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Questions</span>
+        <h2 class="section-title">Straight answers</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>Why would you build a site before I pay you?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-a">Because telling you it'll look good is worth nothing and showing you is worth something. It costs me a few hours. If you say no, I've lost a few hours.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What am I actually paying for each month?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-a">Hosting, your domain, SSL, and any changes you want made. New job photos, new prices, new hours — you message me, I do it. The $297 is the build. The $39 keeps it live and current.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What do I actually own?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-a">The code, the design, the domain. If you want to move it somewhere else or hire someone else, I'll help you do it.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Am I locked into a contract?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-a">No. Cancel the monthly any time, keep the site.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Are you local to me?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-a">No — I work remotely, and everything happens over Messenger, WhatsApp, and email. If you'd rather sit across a table from somebody, hire local. I'd genuinely rather tell you that now.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I pay, and how do I know you won't disappear?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-a">PayPal invoice. You get buyer protection, I don't — if I vanish, you dispute it and get your money back. That's deliberate. You're trusting somebody you've never met, so the payment method should protect you, not me.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How long until it&rsquo;s live?<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="faq-a">The site already exists by the time you see it. Connecting your domain and going live takes a few days.</div>
+        </details>
       </div>
     </div>
   </section>
@@ -1051,7 +1151,7 @@
             </svg>
             <span>BuiltWeb<span class="dot">.agency</span></span>
           </a>
-          <p>Professional websites for trade businesses. Fast, mobile-first, and built to turn visitors into calls.</p>
+          <p>Websites for contractors. Fast, mobile-first, and built to turn visitors into calls.</p>
         </div>
         <div class="footer-links">
           <div class="footer-col">
@@ -1069,7 +1169,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="year"></span> BuiltWeb Agency. Serving trade businesses across the UK &amp; USA.</span>
+        <span>© <span id="year"></span> BuiltWeb Agency. Serving contractors in Kentucky and nearby.</span>
         <span class="made">Designed &amp; built by BuiltWeb Agency</span>
       </div>
     </div>

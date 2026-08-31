@@ -13,3 +13,9 @@ desktop.ini
 
 # Logs
 *.log
+
+# Node
+node_modules/
+
+# Local source photos (not published)
+source-photos/
