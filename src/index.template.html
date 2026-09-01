@@ -417,7 +417,6 @@
       overflow: hidden;
       position: relative;
       background: var(--bg-soft);
-      touch-action: pan-y;
     }
     .shot-img {
       width: 100%;
@@ -434,8 +433,6 @@
     .shot-frame:hover .shot-img {
       transform: translateY(calc(-100% + var(--frame-h)));
     }
-    /* while dragging, JS drives the transform directly */
-    .shot-view.is-dragging .shot-img { transition: none; }
 
     .shot-hint {
       position: absolute;
@@ -801,7 +798,9 @@
       .cards-3 { grid-template-columns: 1fr; }
       .shot-grid { grid-template-columns: 1fr; gap: 26px; }
       .shot { --frame-h: 300px; }
-      .work-item { --frame-h: 200px; }
+      /* portfolio goes single column so each screenshot is readable */
+      .work-grid-new { grid-template-columns: 1fr; }
+      .work-item { --frame-h: 380px; }
       .steps { grid-template-columns: 1fr; gap: 40px; }
       .steps .connector { display: none; }
       .offer { padding: 32px 24px 30px; }
@@ -812,11 +811,7 @@
     }
     @media (max-width: 460px) {
       .container { padding: 0 18px; }
-      .work-grid-new { gap: 12px; }
-      .work-item { --frame-h: 150px; }
-      .work-meta { padding: 14px 14px 16px; }
-      .work-meta .trade { font-size: 0.88rem; }
-      .work-meta .region { font-size: 0.8rem; }
+      .work-grid-new { gap: 18px; }
       .offer-head { gap: 16px; }
       .founder-contact { gap: 14px; }
       .founder-contact .btn { width: 100%; }
@@ -1246,7 +1241,7 @@
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       const coarse = window.matchMedia('(hover: none), (pointer: coarse)');
-      const SPEED = 280, MIN = 3, MAX = 16;
+      const SPEED = 120, MIN = 3, MAX = 30;
 
       const parts = (shot) => ({
         frame: shot.querySelector('.shot-frame'),
@@ -1350,114 +1345,76 @@
         });
       }
 
-      // ---- touch: play at 60% visibility, hold, rewind, then re-arm ----
-      // One cycle is: scroll down over --shot-duration, hold at the bottom for
-      // HOLD_MS, rewind to the top over REWIND_MS. The card re-arms once it has
-      // left the viewport, so it plays again on the way back rather than
-      // sitting at the bottom until the page is reloaded.
+      // ---- touch: loop for as long as the card is on screen ----
+      // top -> bottom, hold, bottom -> top, hold, repeat. Leaving the viewport
+      // stops the loop and snaps back to the top; returning starts it again.
+      //
+      // The movement itself is a CSS transition, so it runs on the compositor;
+      // JS only schedules the phase changes. There is no touch handling at all
+      // here — nothing calls preventDefault, so a finger dragged across a frame
+      // scrolls the page exactly as it would anywhere else.
       if (coarse.matches && 'IntersectionObserver' in window) {
         const HOLD_MS = 1500;
-        const REWIND_MS = 1000;
+        const onScreen = new Set();
 
-        const cancelCycle = (shot) => {
+        const clearTimers = (shot) => {
           (shot._timers || []).forEach(clearTimeout);
           shot._timers = [];
         };
 
-        const rewind = (shot) => {
+        const snapToTop = (shot) => {
           const { view, img } = parts(shot);
-          // the down leg runs at --shot-duration; the rewind is a fixed 1s, so
-          // override the duration for this leg only and hand it back after
-          img.style.transitionDuration = REWIND_MS + 'ms';
+          img.style.transition = 'none';
           view.classList.remove('is-playing');
-          shot._timers.push(
-            setTimeout(() => {
-              img.style.transitionDuration = '';
-              delete shot.dataset.playing;
-            }, REWIND_MS + 60)
-          );
+          void img.offsetHeight; // flush, so the next transition starts clean
+          img.style.transition = '';
+          img.style.transitionDuration = '';
         };
 
-        const play = (shot) => {
-          const { view } = parts(shot);
-          cancelCycle(shot);
-          shot.dataset.playing = '1';
-          delete shot.dataset.armed;
-          view.classList.add('is-playing');
-          const downMs = parseFloat(shot.dataset.duration || '5') * 1000 + 120;
-          shot._timers.push(setTimeout(() => markDone(shot), downMs));
-          shot._timers.push(setTimeout(() => rewind(shot), downMs + HOLD_MS));
+        const stopLoop = (shot) => {
+          clearTimers(shot);
+          delete shot._looping;
+          snapToTop(shot);
+        };
+
+        // one leg of the cycle; both directions use the same duration, so the
+        // scroll reads at the same speed going down and coming back up
+        const leg = (shot, goingDown) => {
+          if (!shot._looping) return;
+          const { view, img } = parts(shot);
+          const ms = parseFloat(shot.dataset.duration || '5') * 1000;
+          img.style.transitionDuration = ms + 'ms';
+          view.classList.toggle('is-playing', goingDown);
+          if (goingDown) markDone(shot);
+          shot._timers.push(setTimeout(() => leg(shot, !goingDown), ms + 40 + HOLD_MS));
+        };
+
+        const startLoop = (shot) => {
+          if (shot._looping || document.hidden) return;
+          shot._looping = true;
+          clearTimers(shot);
+          leg(shot, true);
         };
 
         const io = new IntersectionObserver((entries) => {
           entries.forEach((e) => {
             const shot = e.target;
-            const { view } = parts(shot);
-
-            // out of view — arm it for the next pass
-            if (e.intersectionRatio <= 0.05) {
-              shot.dataset.armed = '1';
-              return;
+            if (e.intersectionRatio >= 0.4) {
+              onScreen.add(shot);
+              startLoop(shot);
+            } else {
+              onScreen.delete(shot);
+              stopLoop(shot);
             }
-            if (e.intersectionRatio < 0.6) return;
-            if (!shot.dataset.armed || shot.dataset.playing) return;
-            if (view.dataset.dragged) return; // a drag takes it over for good
-
-            play(shot);
           });
-        }, { threshold: [0, 0.05, 0.6, 1] });
+        }, { threshold: [0, 0.4, 1] });
 
-        shots.forEach((s) => {
-          s.dataset.armed = '1';
-          io.observe(s);
-          // a finger on the frame wins over whatever the cycle is doing
-          parts(s).view.addEventListener('pointerdown', () => cancelCycle(s), { passive: true });
-        });
-      }
+        shots.forEach((s) => io.observe(s));
 
-      // ---- manual drag / swipe within the frame (touch devices) ----
-      if (coarse.matches) {
-        shots.forEach((shot) => {
-          const { view, img } = parts(shot);
-          let startY = 0, base = 0, offset = 0, dragging = false, moved = false;
-
-          const currentOffset = () => {
-            const m = new DOMMatrixReadOnly(getComputedStyle(img).transform);
-            return m.m42 || 0;
-          };
-
-          view.addEventListener('pointerdown', (e) => {
-            dragging = true; moved = false;
-            startY = e.clientY;
-            base = currentOffset();
-            view.classList.add('is-dragging');
-          });
-
-          view.addEventListener('pointermove', (e) => {
-            if (!dragging) return;
-            const dy = e.clientY - startY;
-            if (!moved && Math.abs(dy) < 4) return;
-            if (!moved) {
-              moved = true;
-              view.dataset.dragged = '1';
-              view.classList.remove('is-playing');
-              try { view.setPointerCapture(e.pointerId); } catch (_) {}
-            }
-            const travel = Number(shot.dataset.travel || 0);
-            offset = Math.min(0, Math.max(-travel, base + dy));
-            img.style.transform = 'translateY(' + offset + 'px)';
-            e.preventDefault();
-          });
-
-          const end = (e) => {
-            if (!dragging) return;
-            dragging = false;
-            view.classList.remove('is-dragging');
-            try { view.releasePointerCapture(e.pointerId); } catch (_) {}
-            if (moved) markDone(shot);
-          };
-          view.addEventListener('pointerup', end);
-          view.addEventListener('pointercancel', end);
+        // don't animate in a background tab
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) shots.forEach(stopLoop);
+          else onScreen.forEach(startLoop);
         });
       }
     })();
