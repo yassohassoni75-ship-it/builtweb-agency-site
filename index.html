@@ -1551,23 +1551,69 @@
         });
       }
 
-      // ---- touch: play once at 60% visibility, then hold at the bottom ----
+      // ---- touch: play at 60% visibility, hold, rewind, then re-arm ----
+      // One cycle is: scroll down over --shot-duration, hold at the bottom for
+      // HOLD_MS, rewind to the top over REWIND_MS. The card re-arms once it has
+      // left the viewport, so it plays again on the way back rather than
+      // sitting at the bottom until the page is reloaded.
       if (coarse.matches && 'IntersectionObserver' in window) {
+        const HOLD_MS = 1500;
+        const REWIND_MS = 1000;
+
+        const cancelCycle = (shot) => {
+          (shot._timers || []).forEach(clearTimeout);
+          shot._timers = [];
+        };
+
+        const rewind = (shot) => {
+          const { view, img } = parts(shot);
+          // the down leg runs at --shot-duration; the rewind is a fixed 1s, so
+          // override the duration for this leg only and hand it back after
+          img.style.transitionDuration = REWIND_MS + 'ms';
+          view.classList.remove('is-playing');
+          shot._timers.push(
+            setTimeout(() => {
+              img.style.transitionDuration = '';
+              delete shot.dataset.playing;
+            }, REWIND_MS + 60)
+          );
+        };
+
+        const play = (shot) => {
+          const { view } = parts(shot);
+          cancelCycle(shot);
+          shot.dataset.playing = '1';
+          delete shot.dataset.armed;
+          view.classList.add('is-playing');
+          const downMs = parseFloat(shot.dataset.duration || '5') * 1000 + 120;
+          shot._timers.push(setTimeout(() => markDone(shot), downMs));
+          shot._timers.push(setTimeout(() => rewind(shot), downMs + HOLD_MS));
+        };
+
         const io = new IntersectionObserver((entries) => {
           entries.forEach((e) => {
-            if (e.intersectionRatio < 0.6) return;
             const shot = e.target;
             const { view } = parts(shot);
-            if (!shot.dataset.played && !view.dataset.dragged) {
-              shot.dataset.played = '1';
-              view.classList.add('is-playing');
-              const ms = (parseFloat(shot.dataset.duration || '5') * 1000) + 120;
-              setTimeout(() => markDone(shot), ms);
+
+            // out of view — arm it for the next pass
+            if (e.intersectionRatio <= 0.05) {
+              shot.dataset.armed = '1';
+              return;
             }
-            io.unobserve(shot);
+            if (e.intersectionRatio < 0.6) return;
+            if (!shot.dataset.armed || shot.dataset.playing) return;
+            if (view.dataset.dragged) return; // a drag takes it over for good
+
+            play(shot);
           });
-        }, { threshold: [0, 0.6, 1] });
-        shots.forEach((s) => io.observe(s));
+        }, { threshold: [0, 0.05, 0.6, 1] });
+
+        shots.forEach((s) => {
+          s.dataset.armed = '1';
+          io.observe(s);
+          // a finger on the frame wins over whatever the cycle is doing
+          parts(s).view.addEventListener('pointerdown', () => cancelCycle(s), { passive: true });
+        });
       }
 
       // ---- manual drag / swipe within the frame (touch devices) ----
