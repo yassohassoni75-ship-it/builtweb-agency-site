@@ -373,6 +373,123 @@
     }
     .trade-chip svg { width: 20px; height: 20px; color: var(--accent); }
 
+    /* ---------- ScrollShot (before/after showcase) ---------- */
+    #showcase .section-head { margin-bottom: 44px; }
+    .shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+    .shot { margin: 0; --frame-h: 420px; }
+    .shot-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+    .shot-label--muted { color: var(--slate); }
+    .shot-label--accent { color: var(--accent-dark); }
+
+    .shot-frame {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: none;
+    }
+    .shot-chrome {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--line);
+    }
+    .shot-dot { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; flex: 0 0 auto; }
+    .shot-pill {
+      flex: 1;
+      height: 16px;
+      margin-left: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+
+    .shot-view {
+      height: var(--frame-h);
+      overflow: hidden;
+      position: relative;
+      background: var(--bg-soft);
+      touch-action: pan-y;
+    }
+    .shot-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform: translateY(0);
+      transition: transform var(--shot-duration, 5s) linear;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    /* scrolled state — transform only, never scrollTop/height/top */
+    .shot-view.is-playing .shot-img,
+    .shot-frame:hover .shot-img {
+      transform: translateY(calc(-100% + var(--frame-h)));
+    }
+    /* while dragging, JS drives the transform directly */
+    .shot-view.is-dragging .shot-img { transition: none; }
+
+    .shot-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 4px 11px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.45s ease;
+    }
+    .shot-frame.is-done .shot-hint { opacity: 0; }
+    .hint-touch { display: none; }
+    @media (hover: none) {
+      .hint-hover { display: none; }
+      .hint-touch { display: inline; }
+    }
+
+    /* ---------- Lightbox (reduced-motion fallback) ---------- */
+    .shot-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(2, 6, 23, 0.88);
+      display: none;
+      overflow: auto;
+      padding: 40px 16px;
+    }
+    .shot-lightbox.open { display: block; }
+    .shot-lightbox img { margin: 0 auto; max-width: min(980px, 100%); border-radius: 10px; }
+    .shot-lightbox-close {
+      position: fixed;
+      top: 18px; right: 20px;
+      width: 40px; height: 40px;
+      border: 0; border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      color: #fff; font-size: 1.5rem; line-height: 1;
+      cursor: pointer;
+    }
+    .shot-lightbox-close:hover { background: rgba(255,255,255,0.24); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shot-img { transition: none; transform: none; }
+      .shot-view.is-playing .shot-img,
+      .shot-frame:hover .shot-img { transform: none; }
+      .shot-frame { cursor: zoom-in; }
+    }
+
     /* ---------- Sections general ---------- */
     section.pad { padding: 100px 0; }
     .bg-soft { background: var(--bg-soft); }
@@ -678,6 +795,8 @@
       .nav-links, .nav-right .btn { display: none; }
       .menu-toggle { display: flex; }
       .cards-3 { grid-template-columns: 1fr; }
+      .shot-grid { grid-template-columns: 1fr; gap: 26px; }
+      .shot { --frame-h: 300px; }
       .steps { grid-template-columns: 1fr; gap: 40px; }
       .steps .connector { display: none; }
       .offer { padding: 32px 24px 30px; }
@@ -813,6 +932,8 @@
       <span class="trade-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V8l8-5 8 5v12M9 20v-6h6v6"/></svg> Renovations</span>
     </div>
   </div>
+
+{{SHOWCASE}}
 
   <!-- ============ WHAT WE BUILD ============ -->
   <section class="pad" id="services">
@@ -1112,6 +1233,183 @@
         form.submit();
       });
     });
+
+    // ---------- ScrollShot ----------
+    (() => {
+      const shots = [...document.querySelectorAll('[data-shot]')];
+      if (!shots.length) return;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const coarse = window.matchMedia('(hover: none), (pointer: coarse)');
+      const SPEED = 550, MIN = 3, MAX = 9;
+
+      const parts = (shot) => ({
+        frame: shot.querySelector('.shot-frame'),
+        view: shot.querySelector('[data-view]'),
+        img: shot.querySelector('[data-img]'),
+      });
+
+      // travel is recomputed from the rendered width, so the duration stays
+      // correct at every breakpoint; both frames move at the same px/second.
+      function measure(shot) {
+        const { view, img } = parts(shot);
+        const w = Number(img.getAttribute('width'));
+        const h = Number(img.getAttribute('height'));
+        const frameH = parseFloat(getComputedStyle(shot).getPropertyValue('--frame-h')) || 420;
+        const frameW = view.clientWidth || 1;
+        if (!w || !h) return { travel: 0, duration: MIN };
+        const travel = Math.max(0, h * (frameW / w) - frameH);
+        const duration = Math.min(MAX, Math.max(MIN, travel / SPEED));
+        return { travel, duration };
+      }
+
+      function applyDuration(shot) {
+        const { travel, duration } = measure(shot);
+        shot.style.setProperty('--shot-duration', duration.toFixed(2) + 's');
+        shot.dataset.travel = String(Math.round(travel));
+        shot.dataset.duration = duration.toFixed(2);
+        return duration;
+      }
+
+      shots.forEach(applyDuration);
+      // final settle: fonts/images can shift the grid by a pixel or two
+      window.addEventListener('load', () => shots.forEach(applyDuration), { once: true });
+
+      // Re-measure whenever a frame's rendered width actually changes.
+      // A plain load-time pass is unreliable: the grid may not have settled
+      // yet, which would bake in a wrong duration.
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver((entries) => {
+          entries.forEach((entry) => {
+            const shot = entry.target.closest('[data-shot]');
+            if (shot) applyDuration(shot);
+          });
+        });
+        shots.forEach((s) => ro.observe(parts(s).view));
+      } else {
+        let rt;
+        window.addEventListener('resize', () => {
+          clearTimeout(rt);
+          rt = setTimeout(() => shots.forEach(applyDuration), 150);
+        }, { passive: true });
+      }
+
+      // ---- reduced motion: no animation, frame opens a lightbox instead ----
+      if (reduced.matches) {
+        let box;
+        const build = () => {
+          box = document.createElement('div');
+          box.className = 'shot-lightbox';
+          box.innerHTML = '<button class="shot-lightbox-close" aria-label="Close">&times;</button><img alt="" />';
+          document.body.appendChild(box);
+          const close = () => { box.classList.remove('open'); document.body.style.overflow = ''; };
+          box.querySelector('.shot-lightbox-close').addEventListener('click', close);
+          box.addEventListener('click', (e) => { if (e.target === box) close(); });
+          document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+          return box;
+        };
+        shots.forEach((shot) => {
+          const { frame, img } = parts(shot);
+          frame.setAttribute('role', 'button');
+          frame.setAttribute('tabindex', '0');
+          const open = () => {
+            const b = box || build();
+            const big = b.querySelector('img');
+            big.src = img.currentSrc || img.src;
+            big.alt = img.alt;
+            b.classList.add('open');
+            b.scrollTop = 0;
+            document.body.style.overflow = 'hidden';
+          };
+          frame.addEventListener('click', open);
+          frame.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+          });
+          const hint = shot.querySelector('[data-hint]');
+          if (hint) hint.textContent = 'Click to view';
+        });
+        return;
+      }
+
+      const markDone = (shot) => parts(shot).frame.classList.add('is-done');
+
+      // ---- desktop: CSS drives the hover scroll; just fade the hint ----
+      if (!coarse.matches) {
+        shots.forEach((shot) => {
+          const { frame } = parts(shot);
+          frame.addEventListener('mouseenter', () => {
+            const ms = (parseFloat(shot.dataset.duration || '5') * 1000) + 120;
+            clearTimeout(shot._hintT);
+            shot._hintT = setTimeout(() => markDone(shot), ms);
+          }, { passive: true });
+        });
+      }
+
+      // ---- touch: play once at 60% visibility, then hold at the bottom ----
+      if (coarse.matches && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.intersectionRatio < 0.6) return;
+            const shot = e.target;
+            const { view } = parts(shot);
+            if (!shot.dataset.played && !view.dataset.dragged) {
+              shot.dataset.played = '1';
+              view.classList.add('is-playing');
+              const ms = (parseFloat(shot.dataset.duration || '5') * 1000) + 120;
+              setTimeout(() => markDone(shot), ms);
+            }
+            io.unobserve(shot);
+          });
+        }, { threshold: [0, 0.6, 1] });
+        shots.forEach((s) => io.observe(s));
+      }
+
+      // ---- manual drag / swipe within the frame (touch devices) ----
+      if (coarse.matches) {
+        shots.forEach((shot) => {
+          const { view, img } = parts(shot);
+          let startY = 0, base = 0, offset = 0, dragging = false, moved = false;
+
+          const currentOffset = () => {
+            const m = new DOMMatrixReadOnly(getComputedStyle(img).transform);
+            return m.m42 || 0;
+          };
+
+          view.addEventListener('pointerdown', (e) => {
+            dragging = true; moved = false;
+            startY = e.clientY;
+            base = currentOffset();
+            view.classList.add('is-dragging');
+          });
+
+          view.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            const dy = e.clientY - startY;
+            if (!moved && Math.abs(dy) < 4) return;
+            if (!moved) {
+              moved = true;
+              view.dataset.dragged = '1';
+              view.classList.remove('is-playing');
+              try { view.setPointerCapture(e.pointerId); } catch (_) {}
+            }
+            const travel = Number(shot.dataset.travel || 0);
+            offset = Math.min(0, Math.max(-travel, base + dy));
+            img.style.transform = 'translateY(' + offset + 'px)';
+            e.preventDefault();
+          });
+
+          const end = (e) => {
+            if (!dragging) return;
+            dragging = false;
+            view.classList.remove('is-dragging');
+            try { view.releasePointerCapture(e.pointerId); } catch (_) {}
+            if (moved) markDone(shot);
+          };
+          view.addEventListener('pointerup', end);
+          view.addEventListener('pointercancel', end);
+        });
+      }
+    })();
   </script>
 </body>
 </html>

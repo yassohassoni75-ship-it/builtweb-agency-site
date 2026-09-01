@@ -92,3 +92,42 @@ export const faq = [
     a: 'The site already exists by the time you see it. Connecting your domain and going live takes a few days.',
   },
 ];
+
+/**
+ * Before/after showcase.
+ * width/height are the real intrinsic pixel dimensions of each file — they
+ * drive the <img> attributes (no layout shift) and the scroll-duration maths.
+ * Filenames are deliberately neutral: the business is not named anywhere.
+ */
+export const showcase = {
+  heading: 'This is what most contractors have.',
+  subline:
+    'Same business. Same photos. Same forty years of work. One of these gets the phone call.',
+  frame: {
+    desktopHeight: 420,
+    mobileHeight: 300,
+    pixelsPerSecond: 550,
+    minDuration: 3,
+    maxDuration: 9,
+  },
+  shots: [
+    {
+      key: 'before',
+      label: 'Before',
+      tone: 'muted',
+      image: 'public/showcase/existing-site.webp',
+      width: 980,
+      height: 5467,
+      alt: "A contractor's existing website",
+    },
+    {
+      key: 'after',
+      label: 'After',
+      tone: 'accent',
+      image: 'public/showcase/replacement-site.webp',
+      width: 796,
+      height: 6899,
+      alt: 'The replacement site I built for the same business',
+    },
+  ],
+};

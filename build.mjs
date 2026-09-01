@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync, watch } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { showcaseSection } from './scripts/scrollshot.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const TEMPLATE = join(root, 'src', 'index.template.html');
@@ -92,7 +93,7 @@ function jsonLd(site, pricing, contact) {
 
 export function build({ quiet = false } = {}) {
   const cfg = `./site.config.mjs?t=${Date.now()}`;
-  return import(cfg).then(({ site, pricing, contact, portfolio, faq }) => {
+  return import(cfg).then(({ site, pricing, contact, portfolio, faq, showcase }) => {
     let html = readFileSync(TEMPLATE, 'utf8');
 
     const waMsg = encodeURIComponent(contact.whatsappMessage);
@@ -117,6 +118,7 @@ export function build({ quiet = false } = {}) {
       MONTHLY_FEATURES: featureList(pricing.monthlyFeatures),
       PORTFOLIO: portfolioHtml(portfolio),
       FAQ: faqHtml(faq),
+      SHOWCASE: showcaseSection(showcase),
     };
 
     for (const [key, value] of Object.entries(tokens)) {
