@@ -588,11 +588,14 @@
       transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
     .work-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
-    /* height:auto is required — the img's height attribute is a presentational
-       hint that would otherwise win over aspect-ratio and stretch the card. */
-    .work-thumb { aspect-ratio: 16 / 10; width: 100%; height: auto; object-fit: cover; display: block; background: #e2e8f0; }
+    /* Portfolio cards are ScrollShot frames. The card already draws the border
+       and radius, so the inner frame drops its own. --frame-h drives both the
+       scrolling viewport and the placeholder, keeping every card the same
+       height whether or not it has a screenshot yet. */
+    .work-item { --frame-h: 260px; }
+    .work-frame { border: 0; border-radius: 0; box-shadow: none; }
     .work-ph {
-      aspect-ratio: 16 / 10;
+      height: var(--frame-h);
       background: repeating-linear-gradient(45deg, #e8edf3 0 12px, #e2e8f0 12px 24px);
       display: flex; align-items: center; justify-content: center;
       color: #94a3b8; font-size: 0.78rem; font-weight: 600;
@@ -799,6 +802,7 @@
       .cards-3 { grid-template-columns: 1fr; }
       .shot-grid { grid-template-columns: 1fr; gap: 26px; }
       .shot { --frame-h: 300px; }
+      .work-item { --frame-h: 200px; }
       .steps { grid-template-columns: 1fr; gap: 40px; }
       .steps .connector { display: none; }
       .offer { padding: 32px 24px 30px; }
@@ -810,6 +814,7 @@
     @media (max-width: 460px) {
       .container { padding: 0 18px; }
       .work-grid-new { gap: 12px; }
+      .work-item { --frame-h: 150px; }
       .work-meta { padding: 14px 14px 16px; }
       .work-meta .trade { font-size: 0.88rem; }
       .work-meta .region { font-size: 0.8rem; }
@@ -1125,64 +1130,166 @@
         <p>Sites I've built for contractors in Kentucky and nearby.</p>
       </div>
       <div class="work-grid-new">
-        <article class="work-item reveal">
-          <img class="work-thumb" src="public/work/electrical-frankfort.webp" width="900" height="563" loading="lazy" decoding="async" alt="Electrical contractor, Frankfort, KY — website I built" />
+        <article class="work-item reveal" data-shot>
+          <div class="shot-frame work-frame">
+            <div class="shot-chrome" aria-hidden="true">
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-pill"></span>
+            </div>
+            <div class="shot-view" data-view>
+              <img class="shot-img" data-img
+                   src="public/work/electrical-frankfort.webp"
+                   width="640" height="4598"
+                   loading="lazy" decoding="async" draggable="false"
+                   alt="Electrical contractor, Frankfort, KY — website I built" />
+            </div>
+            <span class="shot-hint" data-hint>
+              <span class="hint-hover">Hover to scroll</span>
+              <span class="hint-touch">Scroll to preview</span>
+            </span>
+          </div>
           <div class="work-meta">
             <div class="trade">Electrical contractor</div>
             <div class="region">Frankfort, KY</div>
           </div>
         </article>
-        <article class="work-item reveal">
-          <img class="work-thumb" src="public/work/general-contractor-franklin.webp" width="900" height="563" loading="lazy" decoding="async" alt="General contractor, Franklin, KY — website I built" />
+        <article class="work-item reveal" data-shot>
+          <div class="shot-frame work-frame">
+            <div class="shot-chrome" aria-hidden="true">
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-pill"></span>
+            </div>
+            <div class="shot-view" data-view>
+              <img class="shot-img" data-img
+                   src="public/work/general-contractor-franklin.webp"
+                   width="640" height="4822"
+                   loading="lazy" decoding="async" draggable="false"
+                   alt="General contractor, Franklin, KY — website I built" />
+            </div>
+            <span class="shot-hint" data-hint>
+              <span class="hint-hover">Hover to scroll</span>
+              <span class="hint-touch">Scroll to preview</span>
+            </span>
+          </div>
           <div class="work-meta">
             <div class="trade">General contractor</div>
             <div class="region">Franklin, KY</div>
           </div>
         </article>
-        <article class="work-item reveal">
-          <img class="work-thumb" src="public/work/remodeling-louisville.webp" width="900" height="563" loading="lazy" decoding="async" alt="Remodeling and roofing, Louisville, KY — website I built" />
+        <article class="work-item reveal" data-shot>
+          <div class="shot-frame work-frame">
+            <div class="shot-chrome" aria-hidden="true">
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-pill"></span>
+            </div>
+            <div class="shot-view" data-view>
+              <img class="shot-img" data-img
+                   src="public/work/remodeling-louisville.webp"
+                   width="640" height="4998"
+                   loading="lazy" decoding="async" draggable="false"
+                   alt="Remodeling and roofing, Louisville, KY — website I built" />
+            </div>
+            <span class="shot-hint" data-hint>
+              <span class="hint-hover">Hover to scroll</span>
+              <span class="hint-touch">Scroll to preview</span>
+            </span>
+          </div>
           <div class="work-meta">
             <div class="trade">Remodeling and roofing</div>
             <div class="region">Louisville, KY</div>
           </div>
         </article>
         <article class="work-item reveal">
-          <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          <div class="shot-frame work-frame">
+            <div class="shot-chrome" aria-hidden="true">
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-pill"></span>
+            </div>
+            <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          </div>
           <div class="work-meta">
             <div class="trade">Concrete and masonry contractor</div>
             <div class="region">Somerset, KY</div>
           </div>
         </article>
         <article class="work-item reveal">
-          <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          <div class="shot-frame work-frame">
+            <div class="shot-chrome" aria-hidden="true">
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-pill"></span>
+            </div>
+            <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          </div>
           <div class="work-meta">
             <div class="trade">Custom home builder</div>
             <div class="region">south central KY</div>
           </div>
         </article>
         <article class="work-item reveal">
-          <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          <div class="shot-frame work-frame">
+            <div class="shot-chrome" aria-hidden="true">
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-pill"></span>
+            </div>
+            <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          </div>
           <div class="work-meta">
             <div class="trade">Insulation contractor</div>
             <div class="region">northern KY</div>
           </div>
         </article>
         <article class="work-item reveal">
-          <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          <div class="shot-frame work-frame">
+            <div class="shot-chrome" aria-hidden="true">
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-pill"></span>
+            </div>
+            <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          </div>
           <div class="work-meta">
             <div class="trade">Painting contractor</div>
             <div class="region">central KY</div>
           </div>
         </article>
         <article class="work-item reveal">
-          <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          <div class="shot-frame work-frame">
+            <div class="shot-chrome" aria-hidden="true">
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-pill"></span>
+            </div>
+            <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          </div>
           <div class="work-meta">
             <div class="trade">Seamless gutters</div>
             <div class="region">Georgetown, KY</div>
           </div>
         </article>
         <article class="work-item reveal">
-          <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          <div class="shot-frame work-frame">
+            <div class="shot-chrome" aria-hidden="true">
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-pill"></span>
+            </div>
+            <div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>
+          </div>
           <div class="work-meta">
             <div class="trade">General contracting</div>
             <div class="region">eastern KY</div>

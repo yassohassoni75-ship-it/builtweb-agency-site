@@ -24,14 +24,40 @@ function featureList(items, indent = '              ') {
   return items.map((f) => `${indent}<li>${CHECK} ${f}</li>`).join('\n');
 }
 
+const CHROME = `<div class="shot-chrome" aria-hidden="true">
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-dot"></span>
+              <span class="shot-pill"></span>
+            </div>`;
+
+// Cards with a screenshot are <ScrollShot> frames: same data-* hooks as the
+// showcase, so the same runtime drives hover, touch playback and drag. The
+// placeholders keep the chrome bar so every card in the grid is the same shape.
 function portfolioHtml(items) {
   return items
     .map((it) => {
-      const media = it.image
-        ? `<img class="work-thumb" src="public/work/${it.image}" width="900" height="563" loading="lazy" decoding="async" alt="${it.trade}, ${it.region} — website I built" />`
+      const isShot = Boolean(it.image);
+
+      const body = isShot
+        ? `<div class="shot-view" data-view>
+              <img class="shot-img" data-img
+                   src="public/work/${it.image}"
+                   width="${it.width}" height="${it.height}"
+                   loading="lazy" decoding="async" draggable="false"
+                   alt="${it.trade}, ${it.region} — website I built" />
+            </div>
+            <span class="shot-hint" data-hint>
+              <span class="hint-hover">Hover to scroll</span>
+              <span class="hint-touch">Scroll to preview</span>
+            </span>`
         : `<div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>`;
-      return `        <article class="work-item reveal">
-          ${media}
+
+      return `        <article class="work-item reveal"${isShot ? ' data-shot' : ''}>
+          <div class="shot-frame work-frame">
+            ${CHROME}
+            ${body}
+          </div>
           <div class="work-meta">
             <div class="trade">${it.trade}</div>
             <div class="region">${it.region}</div>

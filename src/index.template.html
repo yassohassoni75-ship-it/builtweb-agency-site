@@ -588,11 +588,14 @@
       transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
     .work-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
-    /* height:auto is required — the img's height attribute is a presentational
-       hint that would otherwise win over aspect-ratio and stretch the card. */
-    .work-thumb { aspect-ratio: 16 / 10; width: 100%; height: auto; object-fit: cover; display: block; background: #e2e8f0; }
+    /* Portfolio cards are ScrollShot frames. The card already draws the border
+       and radius, so the inner frame drops its own. --frame-h drives both the
+       scrolling viewport and the placeholder, keeping every card the same
+       height whether or not it has a screenshot yet. */
+    .work-item { --frame-h: 260px; }
+    .work-frame { border: 0; border-radius: 0; box-shadow: none; }
     .work-ph {
-      aspect-ratio: 16 / 10;
+      height: var(--frame-h);
       background: repeating-linear-gradient(45deg, #e8edf3 0 12px, #e2e8f0 12px 24px);
       display: flex; align-items: center; justify-content: center;
       color: #94a3b8; font-size: 0.78rem; font-weight: 600;
@@ -799,6 +802,7 @@
       .cards-3 { grid-template-columns: 1fr; }
       .shot-grid { grid-template-columns: 1fr; gap: 26px; }
       .shot { --frame-h: 300px; }
+      .work-item { --frame-h: 200px; }
       .steps { grid-template-columns: 1fr; gap: 40px; }
       .steps .connector { display: none; }
       .offer { padding: 32px 24px 30px; }
@@ -810,6 +814,7 @@
     @media (max-width: 460px) {
       .container { padding: 0 18px; }
       .work-grid-new { gap: 12px; }
+      .work-item { --frame-h: 150px; }
       .work-meta { padding: 14px 14px 16px; }
       .work-meta .trade { font-size: 0.88rem; }
       .work-meta .region { font-size: 0.8rem; }
