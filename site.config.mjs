@@ -19,7 +19,6 @@ export const pricing = {
 
   summary:
     "$297 to build it. $39 a month to host it, keep it running, and change it whenever you need. That's the whole price.",
-  sameQuote: "It's the same price I quote you on Messenger.",
   noHidden: 'No hidden fees. No long contracts. You own everything.',
 
   buildTitle: 'Website Build',
@@ -93,7 +92,7 @@ export const faq = [
   },
   {
     q: "How do I pay, and how do I know you won't disappear?",
-    a: "PayPal invoice. You get buyer protection, I don't — if I vanish, you dispute it and get your money back. That's deliberate. You're trusting somebody you've never met, so the payment method should protect you, not me.",
+    a: "PayPal or Payoneer invoice — your choice. With PayPal you get buyer protection and I don't: if I vanish, you dispute it and get your money back. That's deliberate. You're trusting somebody you've never met, so the payment method should protect you, not me.",
   },
   {
     q: 'How long until it&rsquo;s live?',
@@ -124,8 +123,8 @@ export const showcase = {
       label: 'Before',
       tone: 'muted',
       image: 'public/showcase/existing-site.webp',
-      width: 980,
-      height: 5467,
+      width: 1000,
+      height: 4970,
       alt: "A contractor's existing website",
     },
     {
@@ -133,8 +132,8 @@ export const showcase = {
       label: 'After',
       tone: 'accent',
       image: 'public/showcase/replacement-site.webp',
-      width: 796,
-      height: 6899,
+      width: 1000,
+      height: 5053,
       alt: 'The replacement site I built for the same business',
     },
   ],

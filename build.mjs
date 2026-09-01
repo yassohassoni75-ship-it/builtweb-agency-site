@@ -132,7 +132,6 @@ export function build({ quiet = false } = {}) {
       WHATSAPP_URL: `https://wa.me/${contact.whatsappNumber}?text=${waMsg}`,
       JSON_LD: jsonLd(site, pricing, contact),
       PRICING_SUMMARY: pricing.summary,
-      SAME_QUOTE: pricing.sameQuote,
       NO_HIDDEN: pricing.noHidden,
       BUILD_PRICE: pricing.buildPrice,
       BUILD_TERM: pricing.buildTerm,
