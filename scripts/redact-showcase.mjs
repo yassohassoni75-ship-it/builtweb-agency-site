@@ -21,10 +21,10 @@ const jobs = [
     out: OUT + 'existing-site.webp',
     size: { w: 980, h: 5467 },
     regions: [
-      { left: 330, top: 18, width: 320, height: 188, note: 'logo mark + wordmark + tagline + est. year' },
-      { left: 548, top: 326, width: 215, height: 40, note: 'header phone' },
+      { left: 330, top: 18, width: 320, height: 188, mode: 'light', note: 'HERO logo + wordmark — softened, stays legible (owner request)' },
+      { left: 548, top: 326, width: 215, height: 40, mode: 'light', note: 'HERO phone — softened, stays legible (owner request)' },
       { left: 284, top: 492, width: 146, height: 30, note: 'licence number' },
-      { left: 298, top: 676, width: 335, height: 60, note: 'name in welcome heading' },
+      { left: 298, top: 676, width: 335, height: 60, mode: 'light', note: 'HERO name in welcome heading — softened (owner request)' },
       { left: 438, top: 1178, width: 265, height: 42, note: 'name in "why choose" heading' },
       { left: 98, top: 1480, width: 155, height: 28, note: 'name in closing paragraph' },
       { left: 498, top: 2336, width: 185, height: 30, note: 'name in body copy' },
@@ -43,9 +43,9 @@ const jobs = [
     out: OUT + 'replacement-site.webp',
     size: { w: 796, h: 6899 },
     regions: [
-      { left: 25, top: 8, width: 255, height: 56, note: 'header wordmark + tagline' },
-      { left: 586, top: 18, width: 158, height: 32, note: 'header phone' },
-      { left: 327, top: 449, width: 133, height: 32, note: 'hero call button phone' },
+      { left: 25, top: 8, width: 255, height: 56, mode: 'light', note: 'HERO wordmark — softened, stays legible (owner request)' },
+      { left: 586, top: 18, width: 158, height: 32, mode: 'light', note: 'HERO phone — softened, stays legible (owner request)' },
+      { left: 327, top: 449, width: 133, height: 32, mode: 'light', note: 'HERO call button phone — softened (owner request)' },
       { left: 163, top: 654, width: 72, height: 26, note: 'licence number' },
       { left: 28, top: 5274, width: 80, height: 36, note: 'owner first name in testimonial' },
       { left: 84, top: 5505, width: 165, height: 30, note: 'customer full name' },
@@ -61,13 +61,28 @@ const jobs = [
   },
 ];
 
-// Downsample-then-upsample destroys the glyphs outright, then a blur removes
-// the residual blocky edges. A blur on its own can leave text shape readable.
+// Two treatments:
+//
+//   'heavy' (default) — downsample, upsample, then blur. Destroys the glyphs
+//       outright; a blur on its own can leave text shape readable. Used for
+//       anything that identifies a person, an address or a contact route.
+//
+//   'light' — a gentle blur only. Softens the branding without erasing it, for
+//       the hero area the owner wants to stay recognisable. Note this is
+//       deliberately reversible by eye: treat it as styling, not redaction.
+const LIGHT_SIGMA = 4;
+
 async function redactRegion(src, r) {
-  const small = Math.max(2, Math.round(Math.min(r.width, r.height) / 10));
-  const sw = Math.max(2, Math.round(r.width / (Math.min(r.width, r.height) / small)));
-  return sharp(src)
-    .extract({ left: r.left, top: r.top, width: r.width, height: r.height })
+  const base = sharp(src).extract({
+    left: r.left,
+    top: r.top,
+    width: r.width,
+    height: r.height,
+  });
+
+  if (r.mode === 'light') return base.blur(LIGHT_SIGMA).toBuffer();
+
+  return base
     .resize(Math.max(2, Math.round(r.width / 14)), Math.max(2, Math.round(r.height / 14)), { fit: 'fill' })
     .resize(r.width, r.height, { fit: 'fill', kernel: 'nearest' })
     .blur(Math.max(6, Math.round(r.height / 3)))
@@ -91,6 +106,7 @@ for (const job of jobs) {
   const info = await sharp(job.in).composite(overlays).webp({ quality: 82 }).toFile(job.out);
   console.log(
     `${job.out}  ${info.width}x${info.height}  ${(info.size / 1024).toFixed(1)} KB  ` +
-      `(${job.regions.length} regions redacted)`
+      `(${job.regions.filter((r) => r.mode !== 'light').length} redacted, ` +
+      `${job.regions.filter((r) => r.mode === 'light').length} softened)`
   );
 }
