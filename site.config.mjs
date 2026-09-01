@@ -114,9 +114,9 @@ export const showcase = {
   frame: {
     desktopHeight: 420,
     mobileHeight: 300,
-    pixelsPerSecond: 550,
+    pixelsPerSecond: 280,
     minDuration: 3,
-    maxDuration: 9,
+    maxDuration: 16,
   },
   shots: [
     {
