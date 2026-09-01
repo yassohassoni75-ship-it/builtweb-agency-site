@@ -588,7 +588,9 @@
       transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
     }
     .work-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
-    .work-thumb { aspect-ratio: 16 / 10; width: 100%; object-fit: cover; display: block; background: #e2e8f0; }
+    /* height:auto is required — the img's height attribute is a presentational
+       hint that would otherwise win over aspect-ratio and stretch the card. */
+    .work-thumb { aspect-ratio: 16 / 10; width: 100%; height: auto; object-fit: cover; display: block; background: #e2e8f0; }
     .work-ph {
       aspect-ratio: 16 / 10;
       background: repeating-linear-gradient(45deg, #e8edf3 0 12px, #e2e8f0 12px 24px);
@@ -1027,7 +1029,7 @@
       <div class="section-head reveal">
         <span class="eyebrow">Portfolio</span>
         <h2 class="section-title">Recent builds</h2>
-        <p>Sites I've built for contractors in Kentucky and nearby. Business names removed — these were built on spec, not commissioned.</p>
+        <p>Sites I've built for contractors in Kentucky and nearby.</p>
       </div>
       <div class="work-grid-new">
 {{PORTFOLIO}}

@@ -54,6 +54,11 @@ export const site = {
  * Drop a screenshot into /public/work/ and set `image` to its filename.
  */
 export const portfolio = [
+  // Built sites first — real screenshots lead the grid.
+  { trade: 'Electrical contractor',           region: 'Frankfort, KY',  image: 'electrical-frankfort.webp' },
+  { trade: 'General contractor',              region: 'Franklin, KY',   image: 'general-contractor-franklin.webp' },
+  { trade: 'Remodeling and roofing',          region: 'Louisville, KY', image: 'remodeling-louisville.webp' },
+
   { trade: 'Concrete and masonry contractor', region: 'Somerset, KY',   image: null },
   { trade: 'Custom home builder',             region: 'south central KY', image: null },
   { trade: 'Insulation contractor',           region: 'northern KY',    image: null },

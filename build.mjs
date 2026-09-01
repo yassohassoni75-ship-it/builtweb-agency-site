@@ -28,7 +28,7 @@ function portfolioHtml(items) {
   return items
     .map((it) => {
       const media = it.image
-        ? `<img class="work-thumb" src="public/work/${it.image}" width="640" height="400" loading="lazy" decoding="async" alt="Website built for a ${it.trade.toLowerCase()} in ${it.region}" />`
+        ? `<img class="work-thumb" src="public/work/${it.image}" width="900" height="563" loading="lazy" decoding="async" alt="${it.trade}, ${it.region} — website I built" />`
         : `<div class="work-ph" role="img" aria-label="Screenshot placeholder">SCREENSHOT<br />PLACEHOLDER</div>`;
       return `        <article class="work-item reveal">
           ${media}
