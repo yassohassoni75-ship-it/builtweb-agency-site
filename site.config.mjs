@@ -4,10 +4,12 @@
  */
 
 export const contact = {
+  // Netlify Forms delivers submissions to this address, but only once a form
+  // notification is added in the Netlify dashboard (Forms > Notifications).
+  // Nothing in the markup can set the recipient — Netlify ignores it by design.
   email: 'yassine@builtweb.agency',
-  // TODO: replace with the real number in full international format, digits only.
-  // Example: '15025550147' for +1 (502) 555-0147
-  whatsappNumber: '10000000000',
+  // Full international format, digits only: +212 762914373
+  whatsappNumber: '212762914373',
   whatsappMessage: "Hi Yassine, I saw my site on builtweb.agency",
 };
 
@@ -60,13 +62,6 @@ export const portfolio = [
   { trade: 'Electrical contractor',           region: 'Frankfort, KY',  image: 'electrical-frankfort.webp',           width: 640, height: 4598 },
   { trade: 'General contractor',              region: 'Franklin, KY',   image: 'general-contractor-franklin.webp',    width: 640, height: 4822 },
   { trade: 'Remodeling and roofing',          region: 'Louisville, KY', image: 'remodeling-louisville.webp',          width: 640, height: 4998 },
-
-  { trade: 'Concrete and masonry contractor', region: 'Somerset, KY',   image: null },
-  { trade: 'Custom home builder',             region: 'south central KY', image: null },
-  { trade: 'Insulation contractor',           region: 'northern KY',    image: null },
-  { trade: 'Painting contractor',             region: 'central KY',     image: null },
-  { trade: 'Seamless gutters',                region: 'Georgetown, KY', image: null },
-  { trade: 'General contracting',             region: 'eastern KY',     image: null },
 ];
 
 export const faq = [
